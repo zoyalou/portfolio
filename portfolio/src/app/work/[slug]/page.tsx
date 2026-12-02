@@ -27,12 +27,29 @@ export default async function ProjectPage({
 
       <div className="aspect-video w-full bg-gray-200" />
 
-      {["Problem", "Process", "Solution", "Outcome"].map((heading) => (
-        <section key={heading}>
-          <h2 className="text-2xl font-semibold">{heading}</h2>
-          <p className="mt-2">Content coming soon.</p>
-        </section>
-      ))}
+      <section>
+        <h2 className="text-2xl font-semibold">Problem</h2>
+        <p className="mt-2">{project.details.problem}</p>
+      </section>
+
+      <section>
+        <h2 className="text-2xl font-semibold">Process</h2>
+        <ul className="mt-2 list-disc space-y-2 pl-6">
+          {project.details.process.map((step) => <li key={step}>{step}</li>)}
+        </ul>
+      </section>
+
+      <section>
+        <h2 className="text-2xl font-semibold">Solution</h2>
+        <ul className="mt-2 list-disc space-y-2 pl-6">
+          {project.details.solution.map((item) => <li key={item}>{item}</li>)}
+        </ul>
+      </section>
+
+      <section>
+        <h2 className="text-2xl font-semibold">Outcome</h2>
+        <p className="mt-2">{project.details.outcome}</p>
+      </section>
     </article>
   );
 }
